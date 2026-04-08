@@ -3,317 +3,407 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHC — API Paiement Wallet (Wallet Partenaire)</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>CHC — Documentation API Paiement Wallet Partenaire</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:        #f8fafc;
-  --bg2:       #ffffff;
-  --bg3:       #f1f5f9;
-  --bg4:       #e8edf5;
-  --border:    #e2e8f0;
-  --border2:   #cbd5e1;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; scroll-behavior: smooth; }
 
-  --primary:   #0ea5e9;       /* sky-500 */
-  --primary-d: #0284c7;
-  --green:     #16a34a;
-  --green-l:   #dcfce7;
-  --amber:     #d97706;
-  --amber-l:   #fef3c7;
-  --red:       #dc2626;
-  --red-l:     #fee2e2;
-  --slate:     #475569;
-  --purple:    #7c3aed;
-  --purple-l:  #ede9fe;
-  --brown:     #92400e;
-  --brown-l:   #fef3c7;
-
-  --text:      #0f172a;
-  --text2:     #334155;
-  --text3:     #64748b;
-  --text4:     #94a3b8;
-
-  --code-bg:   #f8fafc;
-  --nav-w:     272px;
-  --font:      'Plus Jakarta Sans', sans-serif;
-  --mono:      'JetBrains Mono', monospace;
-  --radius:    12px;
-  --shadow:    0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
-  --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #ffffff;
+  color: #1a1a1a;
+  line-height: 1.65;
+  display: flex;
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 14px; }
-body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.65; display: flex; min-height: 100vh; }
-
-/* ── SIDEBAR ── */
 aside {
-  position: fixed; top: 0; left: 0; width: var(--nav-w); height: 100vh;
-  background: var(--bg2); border-right: 1px solid var(--border);
-  display: flex; flex-direction: column; overflow-y: auto; z-index: 100;
+  position: fixed;
+  top: 0; left: 0;
+  width: 230px;
+  height: 100vh;
+  background: #fafafa;
+  border-right: 1px solid #ddd;
+  overflow-y: auto;
+  padding-bottom: 40px;
 }
-aside::-webkit-scrollbar { width: 4px; }
-aside::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+aside::-webkit-scrollbar { width: 3px; }
+aside::-webkit-scrollbar-thumb { background: #ccc; }
 
 .nav-top {
-  padding: 24px 20px 18px; border-bottom: 1px solid var(--border);
-  position: sticky; top: 0; background: var(--bg2); z-index: 1;
+  padding: 18px 16px 12px;
+  border-bottom: 1px solid #ddd;
 }
-.nav-brand { display: flex; align-items: center; gap: 10px; }
+.nav-brand { display: flex; align-items: center; gap: 8px; }
 .nav-logo {
-  width: 36px; height: 36px; border-radius: 10px;
-  background: linear-gradient(135deg, var(--primary), #38bdf8);
+  width: 28px; height: 28px;
+  background: #1a4fa8;
+  color: #fff;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 10px;
   display: flex; align-items: center; justify-content: center;
-  font-family: var(--font); font-weight: 800; font-size: 11px; color: #fff;
-  box-shadow: 0 2px 8px rgba(14,165,233,.3);
+  flex-shrink: 0;
 }
-.nav-name { font-weight: 700; font-size: 14px; color: var(--text); }
-.nav-sub  { font-size: 11px; color: var(--text3); margin-top: 1px; }
+.nav-name { font-weight: bold; font-size: 13px; color: #1a1a1a; font-family: Georgia, serif; }
+.nav-sub  { font-size: 11px; color: #888; font-family: monospace; margin-top: 1px; }
 .nav-pill {
-  margin-top: 12px; display: inline-flex; align-items: center; gap: 5px;
-  background: var(--green-l); color: var(--green); border-radius: 20px;
-  padding: 3px 10px; font-size: 10px; font-weight: 600;
+  display: inline-block;
+  margin-top: 7px;
+  background: #eaf5ee;
+  color: #1a7a3c;
+  border: 1px solid #b6dfc4;
+  padding: 1px 7px;
+  font-size: 10px;
+  font-family: monospace;
 }
-.nav-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: blink 2s infinite; }
-@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.3;} }
 
-.nav-section { padding: 14px 16px 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text4); }
+.nav-section {
+  padding: 12px 14px 2px;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #bbb;
+  font-family: monospace;
+}
 nav a {
-  display: flex; align-items: center; gap: 8px; margin: 1px 8px;
-  padding: 7px 10px; border-radius: 8px; color: var(--text3);
-  text-decoration: none; font-size: 12.5px; font-weight: 500; transition: all .12s;
+  display: block;
+  padding: 5px 14px;
+  color: #555;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-family: monospace;
+  border-left: 2px solid transparent;
+  margin-bottom: 1px;
 }
-nav a:hover { background: var(--bg3); color: var(--text); }
-nav a.active { background: #e0f2fe; color: var(--primary-d); }
-nav a .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-.d-get    { background: var(--green); }
-.d-post   { background: var(--primary); }
-.d-put    { background: var(--amber); }
-.d-info   { background: var(--text4); }
+nav a:hover { color: #1a4fa8; }
+nav a.active { color: #1a4fa8; border-left-color: #1a4fa8; background: #f0f5ff; }
+nav a .dot { display: none; }
 
-/* ── MAIN ── */
-main { margin-left: var(--nav-w); flex: 1; }
+main { margin-left: 230px; flex: 1; }
 
-/* ── HERO ── */
 .hero {
-  background: linear-gradient(120deg, #f0f9ff 0%, #e8f4fd 60%, #f0fdf4 100%);
-  border-bottom: 1px solid var(--border); padding: 52px 64px 44px;
-  position: relative; overflow: hidden;
-}
-.hero::after {
-  content: ''; position: absolute; right: -60px; top: -60px;
-  width: 340px; height: 340px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(14,165,233,.07) 0%, transparent 70%);
-  pointer-events: none;
+  padding: 38px 52px 30px;
+  border-bottom: 2px solid #1a1a1a;
 }
 .hero-chip {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: #e0f2fe; color: var(--primary-d);
-  border: 1px solid #bae6fd; border-radius: 20px;
-  padding: 4px 12px; font-size: 11px; font-weight: 600;
-  font-family: var(--mono); margin-bottom: 18px;
+  display: block;
+  font-family: monospace;
+  font-size: 11px;
+  color: #777;
+  margin-bottom: 10px;
 }
 .hero h1 {
-  font-size: 34px; font-weight: 800; line-height: 1.12; color: var(--text);
-  margin-bottom: 12px; max-width: 560px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-bottom: 10px;
+  font-family: Georgia, serif;
 }
-.hero h1 em {
-  font-style: normal;
-  background: linear-gradient(90deg, var(--primary), var(--green));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+.hero h1 em { font-style: normal; color: #1a4fa8; }
+.hero p { font-size: 13.5px; color: #555; max-width: 560px; line-height: 1.65; }
+.hero-meta {
+  display: flex;
+  gap: 30px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #ddd;
+  flex-wrap: wrap;
 }
-.hero p { color: var(--text3); max-width: 600px; font-size: 14px; line-height: 1.7; }
-.hero-meta { display: flex; gap: 32px; margin-top: 28px; flex-wrap: wrap; }
 .meta-item { display: flex; flex-direction: column; gap: 2px; }
-.meta-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--text4); }
-.meta-val   { font-family: var(--mono); font-size: 12px; color: var(--text2); font-weight: 500; }
-.meta-val.ok { color: var(--green); }
+.meta-label { font-size: 10px; font-weight: bold; text-transform: uppercase; color: #bbb; font-family: monospace; }
+.meta-val { font-family: monospace; font-size: 12px; color: #444; }
+.meta-val.ok { color: #1a7a3c; }
 
-/* ── SECTIONS ── */
-.section { padding: 48px 64px; border-bottom: 1px solid var(--border); }
+.section {
+  padding: 34px 52px;
+  border-bottom: 1px solid #ddd;
+}
 .section:last-child { border-bottom: none; }
-.section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
-.section-bar { width: 4px; height: 22px; border-radius: 3px; background: linear-gradient(180deg, var(--primary), var(--green)); flex-shrink: 0; }
-.section-title { font-size: 20px; font-weight: 800; color: var(--text); }
-.section-sub { color: var(--text3); font-size: 13.5px; margin-bottom: 28px; max-width: 680px; margin-top: 4px; }
+.section-head { margin-bottom: 4px; }
+.section-bar { display: none; }
+.section-title {
+  font-size: 17px;
+  font-weight: bold;
+  color: #1a1a1a;
+  font-family: Georgia, serif;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+.section-sub {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 20px;
+  max-width: 620px;
+  line-height: 1.6;
+}
 
-/* ── BASE URL ── */
 .base-url {
-  display: flex; align-items: center; gap: 10px;
-  background: var(--code-bg); border: 1px solid var(--border2);
-  border-radius: 10px; padding: 13px 18px; margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  padding: 8px 13px;
+  margin-bottom: 14px;
 }
 .base-url-label {
-  font-family: var(--mono); font-size: 10px; font-weight: 600;
-  background: var(--primary); color: #fff; padding: 3px 8px; border-radius: 5px;
-  white-space: nowrap;
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: bold;
+  background: #1a4fa8;
+  color: #fff;
+  padding: 1px 6px;
 }
-.base-url-val { font-family: var(--mono); font-size: 12.5px; color: var(--primary-d); }
+.base-url-val { font-family: monospace; font-size: 12.5px; color: #1a4fa8; }
 
-/* ── CALLOUT ── */
 .callout {
-  display: flex; gap: 12px; padding: 14px 16px; border-radius: 10px;
-  margin: 16px 0; font-size: 13px; line-height: 1.6;
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 13px;
+  border-left: 3px solid #ccc;
+  background: #f9f9f9;
+  line-height: 1.55;
 }
-.callout-info    { background: #f0f9ff; border: 1px solid #bae6fd; }
-.callout-warn    { background: var(--amber-l); border: 1px solid #fcd34d; }
-.callout-danger  { background: var(--red-l);   border: 1px solid #fca5a5; }
-.callout-success { background: var(--green-l); border: 1px solid #86efac; }
-.callout-icon    { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
-.callout-body    { color: var(--text2); }
-.callout-body strong { color: var(--text); }
+.callout-info    { border-left-color: #1a4fa8; background: #f0f5ff; }
+.callout-warn    { border-left-color: #a05c00; background: #fdf6e3; }
+.callout-danger  { border-left-color: #b91c1c; background: #fff5f5; }
+.callout-success { border-left-color: #1a7a3c; background: #f0faf4; }
+.callout-icon    { display: none; }
+.callout-body    { color: #333; }
+.callout-body strong { color: #111; }
 
-/* ── ENDPOINT CARD ── */
-.ep-card { border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 20px; background: var(--bg2); box-shadow: var(--shadow); overflow: hidden; }
-.ep-header { display: flex; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--border); background: var(--bg3); }
-.ep-path { font-family: var(--mono); font-size: 12.5px; color: var(--text); }
-.ep-path .base { color: var(--text4); }
-.ep-desc { font-size: 11.5px; color: var(--text3); margin-top: 2px; }
-.ep-body { padding: 22px 24px; }
+.ep-card {
+  border: 1px solid #ccc;
+  margin-bottom: 18px;
+  background: #fff;
+}
+.ep-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px;
+  border-bottom: 1px solid #ddd;
+  background: #f5f5f5;
+}
+.ep-path { font-family: monospace; font-size: 13px; color: #1a1a1a; }
+.ep-path .base { color: #bbb; }
+.ep-desc { font-size: 11.5px; color: #666; margin-top: 2px; }
+.ep-body { padding: 18px 20px; }
 
-/* METHOD BADGE */
-.badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 6px; font-family: var(--mono); font-size: 10px; font-weight: 600; text-transform: uppercase; }
-.badge-get  { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
-.badge-post { background: #e0f2fe; color: var(--primary-d); border: 1px solid #7dd3fc; }
-.badge-put  { background: var(--amber-l); color: var(--amber); border: 1px solid #fcd34d; }
+.badge {
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 1px 6px;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+.badge-get  { color: #1a7a3c; border-color: #1a7a3c; background: #f0faf4; }
+.badge-post { color: #1a4fa8; border-color: #1a4fa8; background: #f0f5ff; }
+.badge-put  { color: #a05c00; border-color: #a05c00; background: #fdf6e3; }
 
-/* ── PARAM TABLE ── */
-.ptable { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 12.5px; }
-.ptable th { text-align: left; padding: 7px 12px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text4); border-bottom: 1px solid var(--border); background: var(--bg3); }
-.ptable td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.ptable { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12.5px; }
+.ptable th {
+  text-align: left;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #888;
+  border-bottom: 1px solid #ddd;
+  background: #f5f5f5;
+  font-family: monospace;
+}
+.ptable td { padding: 7px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
 .ptable tr:last-child td { border-bottom: none; }
-.pname { font-family: var(--mono); color: var(--primary-d); font-size: 12px; }
-.ptype { font-family: var(--mono); color: var(--purple); font-size: 11px; }
-.preq  { color: var(--red); font-size: 10px; font-weight: 700; }
-.popt  { color: var(--text4); font-size: 10px; }
-.pdesc { color: var(--text2); }
+.pname { font-family: monospace; color: #1a4fa8; font-size: 12px; }
+.ptype { font-family: monospace; color: #6b21a8; font-size: 11px; }
+.preq  { color: #b91c1c; font-size: 10px; font-weight: bold; font-family: monospace; }
+.popt  { color: #bbb; font-size: 10px; font-family: monospace; }
+.pdesc { color: #444; }
 
-/* ── CODE BLOCK ── */
-.sub-title { font-size: 12px; font-weight: 700; color: var(--text2); margin: 18px 0 6px; text-transform: uppercase; letter-spacing: .07em; }
-.code-wrap { background: #f8fafc; border: 1px solid var(--border2); border-radius: 9px; overflow: hidden; position: relative; }
-.code-lang { position: absolute; top: 8px; right: 12px; font-family: var(--mono); font-size: 9px; color: var(--text4); font-weight: 500; text-transform: uppercase; }
-.code-wrap pre { padding: 16px 18px; overflow-x: auto; font-family: var(--mono); font-size: 11.5px; line-height: 1.85; }
-.k   { color: #0550ae; }
-.s   { color: #116329; }
-.n   { color: #953800; }
-.p   { color: #0369a1; }
-.cm  { color: #6b7280; font-style: italic; }
-.bo  { color: #0550ae; }
+.sub-title {
+  font-size: 10px;
+  font-weight: bold;
+  color: #999;
+  margin: 14px 0 5px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-family: monospace;
+}
 
-/* ── RESPONSES ── */
-.resp-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-.resp-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; border-radius: 8px; background: var(--bg3); border: 1px solid var(--border); font-size: 12px; }
-.resp-code { font-family: var(--mono); font-weight: 700; font-size: 13px; min-width: 34px; }
-.rc200 { color: var(--green); }
-.rc202 { color: var(--primary-d); }
-.rc400 { color: var(--amber); }
-.rc401 { color: var(--amber); }
-.rc403 { color: var(--red); }
-.rc404 { color: var(--text3); }
-.rc409 { color: #d946ef; }
-.rc422 { color: #f97316; }
-.rc503 { color: var(--red); }
-.resp-name { font-weight: 700; color: var(--text); margin-bottom: 1px; }
-.resp-desc { color: var(--text3); font-size: 11.5px; }
+.code-wrap {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  position: relative;
+}
+.code-lang {
+  position: absolute;
+  top: 5px; right: 9px;
+  font-family: monospace;
+  font-size: 9px;
+  color: #bbb;
+  text-transform: uppercase;
+}
+.code-wrap pre {
+  padding: 11px 13px;
+  overflow-x: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 11.5px;
+  line-height: 1.75;
+}
+.k  { color: #00369a; }
+.s  { color: #166534; }
+.n  { color: #7c2d12; }
+.p  { color: #1d4ed8; }
+.cm { color: #999; font-style: italic; }
+.bo { color: #00369a; }
 
-/* ── FLOW CONTAINER ── */
+.resp-list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.resp-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 12px;
+  background: #f9f9f9;
+  border: 1px solid #e5e5e5;
+  font-size: 12px;
+}
+.resp-code { font-family: monospace; font-weight: bold; font-size: 12px; min-width: 32px; }
+.rc200 { color: #1a7a3c; } .rc202 { color: #1a4fa8; }
+.rc400 { color: #a05c00; } .rc401 { color: #a05c00; }
+.rc403 { color: #b91c1c; } .rc404 { color: #777; }
+.rc409 { color: #6b21a8; } .rc422 { color: #c2410c; }
+.rc503 { color: #b91c1c; }
+.resp-name { font-weight: bold; color: #1a1a1a; margin-bottom: 1px; font-family: monospace; }
+.resp-desc { color: #666; font-size: 11.5px; }
+
 .flow-box {
-  background: var(--bg2); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 28px 24px; margin: 20px 0;
-  box-shadow: var(--shadow); overflow-x: auto;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 18px 14px;
+  margin: 14px 0;
+  overflow-x: auto;
 }
 .flow-title {
-  font-size: 13px; font-weight: 700; color: var(--text2);
-  margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #999;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  font-family: monospace;
 }
 
-/* ── STATUS GRID ── */
-.status-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 14px; }
-.stat-badge { padding: 10px 14px; border-radius: 9px; border: 1px solid; }
-.stat-badge .sn { font-family: var(--mono); font-size: 10px; font-weight: 700; margin-bottom: 3px; }
-.stat-badge .sd { font-size: 11px; color: var(--text3); }
-.s-init   { border-color: #bae6fd; background: #f0f9ff; }   .s-init .sn   { color: var(--primary-d); }
-.s-wait   { border-color: #fcd34d; background: var(--amber-l); } .s-wait .sn  { color: var(--amber); }
-.s-valid  { border-color: #86efac; background: var(--green-l); } .s-valid .sn { color: var(--green); }
-.s-reject { border-color: #fca5a5; background: var(--red-l); }  .s-reject .sn{ color: var(--red); }
-.s-check  { border-color: #fdba74; background: #fff7ed; }   .s-check .sn  { color: #ea580c; }
-.s-cred   { border-color: #c4b5fd; background: var(--purple-l); }.s-cred .sn  { color: var(--purple); }
-.s-block  { border-color: #fca5a5; background: var(--red-l); }  .s-block .sn { color: var(--red); }
-.s-cancel { border-color: #cbd5e1; background: var(--bg3); }    .s-cancel .sn{ color: var(--text3); }
+.status-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 5px; margin-top: 10px; }
+.stat-badge { padding: 8px 12px; border: 1px solid #ddd; background: #fafafa; }
+.stat-badge .sn { font-family: monospace; font-size: 10px; font-weight: bold; margin-bottom: 2px; }
+.stat-badge .sd { font-size: 11px; color: #666; }
+.s-init .sn   { color: #1a4fa8; } .s-wait .sn  { color: #a05c00; }
+.s-valid .sn  { color: #1a7a3c; } .s-reject .sn{ color: #b91c1c; }
+.s-check .sn  { color: #c2410c; } .s-cred .sn  { color: #6b21a8; }
+.s-block .sn  { color: #b91c1c; } .s-cancel .sn{ color: #888; }
 
-/* ── WEBHOOK ── */
-.webhook-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 9px; padding: 14px 18px; margin: 8px 0; }
-.wh-event { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--green); margin-bottom: 3px; }
-.wh-desc  { font-size: 12px; color: var(--text3); }
+.webhook-card {
+  background: #f9f9f9;
+  border: 1px solid #e5e5e5;
+  padding: 9px 13px;
+  margin: 4px 0;
+}
+.wh-event { font-family: monospace; font-size: 12px; font-weight: bold; color: #1a4fa8; margin-bottom: 2px; }
+.wh-desc  { font-size: 12px; color: #555; }
 
-/* ── COMPARE TABLE ── */
-.comp-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 12.5px; }
-.comp-table th { padding: 10px 14px; text-align: left; font-weight: 700; font-size: 11.5px; border-bottom: 2px solid var(--border); color: var(--text2); }
-.comp-table th:nth-child(2) { color: var(--amber); }
-.comp-table th:nth-child(3) { color: var(--primary-d); }
-.comp-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); color: var(--text3); }
-.comp-table td:first-child { font-weight: 600; color: var(--text2); }
-.comp-table tr:last-child td { border-bottom: none; }
-.good { color: var(--green); font-weight: 600; }
-.med  { color: var(--amber); font-weight: 600; }
-.chk  { color: var(--green); }
-
-/* ── ERROR TABLE ── */
-.err-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12.5px; }
-.err-table th { text-align: left; padding: 8px 12px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text4); border-bottom: 1px solid var(--border); background: var(--bg3); }
-.err-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+.err-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12.5px; }
+.err-table th {
+  text-align: left; padding: 5px 10px; font-size: 10px; font-weight: bold;
+  text-transform: uppercase; color: #888; border-bottom: 1px solid #ddd;
+  background: #f5f5f5; font-family: monospace;
+}
+.err-table td { padding: 7px 10px; border-bottom: 1px solid #eee; }
 .err-table tr:last-child td { border-bottom: none; }
 
-/* ── RESPONSE SCENARIOS ── */
-.scenarios-wrap { margin-top: 20px; }
-.scenarios-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text4); margin-bottom: 10px; }
-.scenario-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0; }
-.stab {
-  padding: 5px 12px; border-radius: 6px 6px 0 0; font-size: 11px; font-weight: 600;
-  font-family: var(--mono); cursor: pointer; border: 1px solid var(--border); border-bottom: none;
-  background: var(--bg3); color: var(--text3); transition: all .12s; white-space: nowrap;
+.scenarios-wrap { margin-top: 16px; }
+.scenarios-label {
+  font-size: 10px; font-weight: bold; text-transform: uppercase;
+  letter-spacing: .07em; color: #bbb; margin-bottom: 6px; font-family: monospace;
 }
-.stab:hover { background: var(--bg4); color: var(--text2); }
-.stab.active { background: var(--bg2); color: var(--text); border-color: var(--border2); }
-.stab.s-ok   { color: var(--green); }
-.stab.s-err  { color: var(--red); }
-.stab.s-warn { color: var(--amber); }
-.stab.s-info { color: var(--primary-d); }
-.stab.active.s-ok   { border-bottom-color: var(--bg2); background: #f0fdf4; }
-.stab.active.s-err  { border-bottom-color: var(--bg2); background: var(--red-l); }
-.stab.active.s-warn { border-bottom-color: var(--bg2); background: var(--amber-l); }
-.stab.active.s-info { border-bottom-color: var(--bg2); background: #f0f9ff; }
-.scenario-panel { display: none; border: 1px solid var(--border2); border-radius: 0 8px 8px 8px; overflow: hidden; }
+.scenario-tabs { display: flex; flex-wrap: wrap; gap: 3px; }
+.stab {
+  padding: 3px 10px;
+  font-size: 11px; font-weight: bold; font-family: monospace;
+  cursor: pointer;
+  border: 1px solid #ccc; border-bottom: none;
+  background: #f0f0f0; color: #777;
+}
+.stab:hover { background: #e8e8e8; color: #333; }
+.stab.active { background: #fff; color: #1a1a1a; border-color: #999; }
+.stab.s-ok   { color: #1a7a3c; } .stab.active.s-ok   { background: #f0faf4; }
+.stab.s-err  { color: #b91c1c; } .stab.active.s-err  { background: #fff5f5; }
+.stab.s-warn { color: #a05c00; } .stab.active.s-warn { background: #fdf6e3; }
+.stab.s-info { color: #1a4fa8; } .stab.active.s-info { background: #f0f5ff; }
+
+.scenario-panel { display: none; border: 1px solid #bbb; overflow: hidden; }
 .scenario-panel.active { display: block; }
 .scenario-header {
-  display: flex; align-items: center; gap: 10px; padding: 10px 16px;
-  border-bottom: 1px solid var(--border); font-size: 12px;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 13px; border-bottom: 1px solid #ddd; font-size: 12px;
 }
-.scenario-header.ok   { background: #f0fdf4; }
-.scenario-header.err  { background: var(--red-l); }
-.scenario-header.warn { background: var(--amber-l); }
-.scenario-header.info { background: #f0f9ff; }
-.sc-http { font-family: var(--mono); font-weight: 700; font-size: 13px; }
-.sc-http.ok   { color: var(--green); }
-.sc-http.err  { color: var(--red); }
-.sc-http.warn { color: var(--amber); }
-.sc-http.info { color: var(--primary-d); }
-.sc-title { font-weight: 700; color: var(--text); }
-.sc-desc  { font-size: 11.5px; color: var(--text3); margin-top: 1px; }
-.scenario-panel .code-wrap { border-radius: 0; border: none; border-top: 1px solid var(--border); }
+.scenario-header.ok   { background: #f0faf4; }
+.scenario-header.err  { background: #fff5f5; }
+.scenario-header.warn { background: #fdf6e3; }
+.scenario-header.info { background: #f0f5ff; }
+.sc-http { font-family: monospace; font-weight: bold; font-size: 12px; }
+.sc-http.ok   { color: #1a7a3c; } .sc-http.err  { color: #b91c1c; }
+.sc-http.warn { color: #a05c00; } .sc-http.info { color: #1a4fa8; }
+.sc-title { font-weight: bold; color: #1a1a1a; font-size: 12px; }
+.sc-desc  { font-size: 11.5px; color: #666; margin-top: 1px; }
+.scenario-panel .code-wrap { border: none; border-top: 1px solid #ddd; }
 .scenario-panel .code-wrap pre { font-size: 11px; }
 
-@media(max-width:860px){
+.aml-box, .auth-box {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 13px 15px;
+}
+.aml-box-title, .auth-box-title {
+  font-weight: bold; font-size: 13px; color: #1a1a1a;
+  margin-bottom: 8px; padding-bottom: 6px;
+  border-bottom: 1px solid #eee;
+  font-family: Georgia, serif;
+}
+.auth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.step-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.step-card {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  padding: 11px 14px;
+}
+.step-card-title {
+  font-size: 10px; font-weight: bold; text-transform: uppercase;
+  letter-spacing: .07em; color: #aaa; margin-bottom: 8px; font-family: monospace;
+}
+.step-line { display: flex; align-items: baseline; gap: 7px; font-size: 12.5px; margin-bottom: 4px; }
+.step-num { font-family: monospace; font-weight: bold; color: #1a4fa8; min-width: 20px; }
+
+.good { color: #1a7a3c; font-weight: bold; }
+
+@media(max-width:840px){
   aside { display: none; }
   main { margin-left: 0; }
-  .hero, .section { padding: 32px 24px; }
+  .hero, .section { padding: 22px 16px; }
   .status-grid { grid-template-columns: 1fr 1fr; }
+  .auth-grid, .step-summary { grid-template-columns: 1fr; }
 }
 </style>
+
 </head>
 <body>
 
-<!-- ══════════════════════════════ SIDEBAR ══════════════════════════════ -->
+<!--  SIDEBAR  -->
 <aside>
   <div class="nav-top">
     <div class="nav-brand">
@@ -323,39 +413,39 @@ main { margin-left: var(--nav-w); flex: 1; }
         <div class="nav-sub">API Documentation — Wallet</div>
       </div>
     </div>
-    <div class="nav-pill">v1.0 — Stable</div>
+    <div class="nav-pill">v1.0</div>
   </div>
 
   <div class="nav-section">Introduction</div>
   <nav>
-    <a href="#overview">  <span class="dot d-info"></span> Vue d'ensemble</a>
-    <a href="#auth">      <span class="dot d-info"></span> Authentification</a>
-    <a href="#flow">      <span class="dot d-info"></span> Flux de paiement</a>
-    <a href="#statuses">  <span class="dot d-info"></span> Statuts</a>
+    <a href="#overview">   Vue d'ensemble</a>
+    <a href="#auth">       Authentification</a>
+    <a href="#flow">       Flux de paiement</a>
+    <a href="#statuses">   Statuts</a>
   </nav>
 
   <div class="nav-section">Endpoints Wallet</div>
   <nav>
-    <a href="#ep-request"> <span class="dot d-post"></span> Demande de paiement</a>
-    <a href="#ep-status">  <span class="dot d-get"></span>  Statut transaction</a>
-    <a href="#ep-confirm"> <span class="dot d-post"></span> Confirmer paiement</a>
-    <a href="#ep-cancel">  <span class="dot d-put"></span>  Annuler transaction</a>
+    <a href="#ep-request">  Demande de paiement</a>
+    <a href="#ep-status">    Statut transaction</a>
+    <a href="#ep-confirm">  Confirmer paiement</a>
+    <a href="#ep-cancel">    Annuler transaction</a>
   </nav>
 
   <div class="nav-section">Intégration</div>
   <nav>
-    <a href="#webhooks">  <span class="dot d-info"></span> Webhooks</a>
-    <a href="#aml">       <span class="dot d-info"></span> AML / KYC</a>
-    <a href="#errors">    <span class="dot d-info"></span> Codes d'erreur</a>
+    <a href="#webhooks">   Webhooks</a>
+    <a href="#aml">        AML / KYC</a>
+    <a href="#errors">     Codes d'erreur</a>
   </nav>
 </aside>
 
-<!-- ══════════════════════════════ MAIN ══════════════════════════════ -->
+<!--  MAIN  -->
 <main>
 
-<!-- ── HERO ── -->
+<!--  HERO  -->
 <div class="hero">
-  <div class="hero-chip">📱 Wallet Partenaire — Wallet Partenaire</div>
+  <div class="hero-chip"></div>
   <h1>API Paiement<br><em>Wallet Partenaire</em></h1>
   <p>Documentation complète de l'API CHC dédiée au paiement via wallet partenaire. Intégration sécurisée avec RIA Money Transfer pour la réception et le crédit de transferts internationaux sur le wallet - Wallet Partenaire.</p>
   <div class="hero-meta">
@@ -373,12 +463,12 @@ main { margin-left: var(--nav-w); flex: 1; }
     </div>
     <div class="meta-item">
       <span class="meta-label">RIA Money Transfer</span>
-      <span class="meta-val ok">● Connecté</span>
+      <span class="meta-val ok"> Connecté</span>
     </div>
   </div>
 </div>
 
-<!-- ══ OVERVIEW ══ -->
+<!--  OVERVIEW  -->
 <div class="section" id="overview">
   <div class="section-head"><div class="section-bar"></div><div class="section-title">Vue d'ensemble</div></div>
   <p class="section-sub">La plateforme CHC expose une API REST sécurisée permettant au wallet partenaire Wallet Partenaire de recevoir des paiements de transferts internationaux RIA Money Transfer. Chaque crédit wallet est conditionné à une double validation : RIA (payabilité) puis CHC (contrôle AML).</p>
@@ -389,13 +479,13 @@ main { margin-left: var(--nav-w); flex: 1; }
   </div>
 
   <div class="callout callout-danger">
-    <span class="callout-icon">🔒</span>
+    
     <div class="callout-body"><strong>Règle absolue :</strong> Aucun crédit sur le wallet client ne peut être effectué sans validation préalable et confirmée de RIA Money Transfer. Toute tentative de crédit sans <code style="font-family:var(--mono);font-size:11px;">credit_token</code> valide sera rejetée et journalisée.</div>
   </div>
 
   <!-- Architecture diagram -->
   <div class="flow-box">
-    <div class="flow-title">🗂 Architecture — Flux  Wallet Partenaire</div>
+    <div class="flow-title">Architecture — Flux Wallet Partenaire</div>
     <svg width="700" height="140" viewBox="0 0 700 140" style="display:block;margin:0 auto;max-width:100%;">
       <defs>
         <marker id="arr-e" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/></marker>
@@ -438,19 +528,19 @@ main { margin-left: var(--nav-w); flex: 1; }
   </div>
 </div>
 
-<!-- ══ AUTH ══ -->
+<!--  AUTH  -->
 <div class="section" id="auth">
   <div class="section-head"><div class="section-bar"></div><div class="section-title">Authentification</div></div>
   <p class="section-sub">Toutes les requêtes nécessitent un token JWT Bearer. Le wallet Partenaire dispose en plus d'une clé partenaire dédiée à inclure dans chaque requête.</p>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:18px 20px;">
-      <div style="font-weight:700;font-size:13px;color:var(--text);margin-bottom:10px;">🔐 JWT Bearer Token</div>
+  <div class="auth-grid">
+    <div class="auth-box">
+      <div class="auth-box-title">JWT Bearer Token</div>
       <div class="code-wrap"><pre><span class="p">Authorization</span>: <span class="s">Bearer &lt;jwt_token&gt;</span>
 <span class="p">Content-Type</span>: <span class="s">application/json</span></pre></div>
     </div>
-    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:18px 20px;">
-      <div style="font-weight:700;font-size:13px;color:var(--text);margin-bottom:10px;">🔑 Headers Partenaire (Wallet Partenaire)</div>
+    <div class="auth-box">
+      <div class="auth-box-title">Headers Partenaire (Wallet Partenaire)</div>
       <div class="code-wrap"><pre><span class="p">X-Partner-Key</span>: <span class="s">&lt;clé_api_wallet-partenaire&gt;</span>
 <span class="p">X-Partner-ID: WP-IDENTIFIER</span>
 <span class="p">X-Idempotency-Key</span>: <span class="s">&lt;uuid_v4&gt;</span></pre></div>
@@ -463,14 +553,14 @@ main { margin-left: var(--nav-w); flex: 1; }
   </div>
 </div>
 
-<!-- ══ FLOW ══ -->
+<!--  FLOW  -->
 <div class="section" id="flow">
   <div class="section-head"><div class="section-bar"></div><div class="section-title">Flux de paiement wallet</div></div>
   <p class="section-sub">Le flux suit les 10 étapes définies dans le processus officiel CHC. Chaque étape est obligatoire et séquentielle.</p>
 
   <!-- BIG FLOWCHART faithful to the image -->
   <div class="flow-box" style="padding:28px 16px;">
-    <div class="flow-title">📊 Processus de Paiement via wallet partenaire (Wallet Partenaire)</div>
+    <div class="flow-title">Processus de Paiement via Wallet Partenaire</div>
     <svg width="920" height="490" viewBox="0 0 920 490" style="display:block;margin:0 auto;min-width:720px;max-width:100%;">
       <defs>
         <marker id="fa"    markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#64748b"/></marker>
@@ -479,7 +569,7 @@ main { margin-left: var(--nav-w); flex: 1; }
         <marker id="fa-da" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#94a3b8"/></marker>
       </defs>
 
-      <!-- ═══ TOP ROW ═══ -->
+      <!--  TOP ROW  -->
       <!-- DÉBUT (oval) -->
       <ellipse cx="48" cy="90" rx="42" ry="24" fill="#16a34a" stroke="#15803d" stroke-width="1.5"/>
       <text x="48" y="95" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="12" fill="white">DÉBUT</text>
@@ -487,7 +577,7 @@ main { margin-left: var(--nav-w); flex: 1; }
       <line x1="90" y1="90" x2="106" y2="90" stroke="#64748b" stroke-width="1.5" marker-end="url(#fa)"/>
 
       <!-- ① Client saisit -->
-      <text x="177" y="54" text-anchor="middle" font-size="14">📱</text>
+      <text x="177" y="54" text-anchor="middle" font-size="14"></text>
       <rect x="106" y="64" width="142" height="54" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
       <text x="177" y="83" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#334155" font-weight="600">Le client saisit la</text>
       <text x="177" y="96" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#334155">référence de transaction</text>
@@ -499,7 +589,7 @@ main { margin-left: var(--nav-w); flex: 1; }
       <line x1="248" y1="91" x2="264" y2="91" stroke="#64748b" stroke-width="1.5" marker-end="url(#fa)"/>
 
       <!-- ② Wallet → API CHC -->
-      <text x="335" y="54" text-anchor="middle" font-size="14">🔌</text>
+      <text x="335" y="54" text-anchor="middle" font-size="14"></text>
       <rect x="264" y="64" width="142" height="54" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
       <text x="335" y="82" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#334155" font-weight="600">Le wallet envoie</text>
       <text x="335" y="95" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#334155">une requête à</text>
@@ -510,7 +600,7 @@ main { margin-left: var(--nav-w); flex: 1; }
       <line x1="406" y1="91" x2="560" y2="91" stroke="#64748b" stroke-width="1.5" marker-end="url(#fa)"/>
 
       <!-- ⑤ AML Controls (brown box, top right) -->
-      <text x="648" y="52" text-anchor="middle" font-size="14">📋</text>
+      <text x="648" y="52" text-anchor="middle" font-size="14"></text>
       <rect x="560" y="62" width="176" height="82" rx="8" fill="#92400e" stroke="#78350f" stroke-width="2"/>
       <text x="648" y="87" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="10.5" fill="white">APPLICATION DES</text>
       <text x="648" y="103" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="10.5" fill="white">CONTRÔLES AML</text>
@@ -521,7 +611,7 @@ main { margin-left: var(--nav-w); flex: 1; }
       <!-- AML → SI NÉCESSAIRE (down) -->
       <line x1="648" y1="144" x2="648" y2="212" stroke="#64748b" stroke-width="1.5" marker-end="url(#fa)"/>
 
-      <!-- ═══ MIDDLE ROW ═══ -->
+      <!--  MIDDLE ROW  -->
       <!-- DB Cylinder -->
       <rect x="22" y="255" width="52" height="30" fill="#bfdbfe" stroke="none"/>
       <line x1="22" y1="255" x2="22" y2="285" stroke="#3b82f6" stroke-width="1.5"/>
@@ -575,7 +665,7 @@ main { margin-left: var(--nav-w); flex: 1; }
       <text x="745" y="268" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="10" fill="#16a34a">OUI</text>
 
       <!-- ⑦ Validation Manuelle -->
-      <text x="820" y="228" text-anchor="middle" font-size="15">📝</text>
+      <text x="820" y="228" text-anchor="middle" font-size="15"></text>
       <rect x="756" y="244" width="140" height="62" rx="8" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
       <text x="826" y="270" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="10.5" fill="#78350f">Validation</text>
       <text x="826" y="285" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="10.5" fill="#78350f">Manuelle</text>
@@ -588,9 +678,9 @@ main { margin-left: var(--nav-w); flex: 1; }
       <path d="M648,340 L648,380 L460,380 L460,388" stroke="#64748b" stroke-width="1.5" fill="none" marker-end="url(#fa)"/>
       <text x="660" y="365" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="10" fill="#64748b">NON</text>
 
-      <!-- ═══ BOTTOM ROW ═══ -->
+      <!--  BOTTOM ROW  -->
       <!-- ⑧ PAIEMENT EFFECTUÉ UNIQUEMENT APRÈS VALIDATION -->
-      <text x="460" y="378" text-anchor="middle" font-size="14">💵</text>
+      <text x="460" y="378" text-anchor="middle" font-size="14"></text>
       <rect x="390" y="388" width="140" height="62" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
       <text x="460" y="409" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="8.5" fill="#334155">PAIEMENT EFFECTUÉ</text>
       <text x="460" y="421" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8.5" fill="#475569">UNIQUEMENT</text>
@@ -601,7 +691,7 @@ main { margin-left: var(--nav-w); flex: 1; }
       <line x1="530" y1="419" x2="544" y2="419" stroke="#64748b" stroke-width="1.5" marker-end="url(#fa)"/>
 
       <!-- ⑨ Le wallet crédite le compte du client -->
-      <text x="614" y="378" text-anchor="middle" font-size="14">💰</text>
+      <text x="614" y="378" text-anchor="middle" font-size="14"></text>
       <rect x="544" y="388" width="140" height="62" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
       <text x="614" y="408" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="8.5" fill="#334155">Le wallet crédite</text>
       <text x="614" y="421" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8.5" fill="#475569">le compte</text>
@@ -612,7 +702,7 @@ main { margin-left: var(--nav-w); flex: 1; }
       <line x1="684" y1="419" x2="698" y2="419" stroke="#64748b" stroke-width="1.5" marker-end="url(#fa)"/>
 
       <!-- ⑩ MISE À JOUR DU STATUT -->
-      <text x="768" y="378" text-anchor="middle" font-size="14">📊</text>
+      <text x="768" y="378" text-anchor="middle" font-size="14"></text>
       <rect x="698" y="388" width="148" height="62" rx="8" fill="#475569" stroke="#334155" stroke-width="1.5"/>
       <text x="772" y="408" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="9" fill="white">MISE À JOUR DU</text>
       <text x="772" y="421" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="700" font-size="9" fill="white">STATUT DE LA</text>
@@ -629,31 +719,31 @@ main { margin-left: var(--nav-w); flex: 1; }
   </div>
 
   <!-- Step-by-step summary -->
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;">
-    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:14px 16px;">
-      <div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em;">Étapes 1 – 5</div>
+  <div class="step-summary">
+    <div class="step-card">
+      <div class="step-card-title">Étapes 1 – 5</div>
       <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
-        <div><span style="font-family:var(--mono);font-weight:700;color:var(--primary-d);">①</span> &nbsp;Client saisit la référence dans l'app wallet</div>
-        <div><span style="font-family:var(--mono);font-weight:700;color:var(--primary-d);">②</span> &nbsp;Wallet envoie la requête à l'API CHC</div>
-        <div><span style="font-family:var(--mono);font-weight:700;color:var(--primary-d);">③</span> &nbsp;CHC interroge l'API RIA Money Transfer</div>
-        <div><span style="font-family:var(--mono);font-weight:700;color:#d97706;">④</span> &nbsp;Vérification statut : Payable / Ready for payout ?</div>
-        <div><span style="font-family:var(--mono);font-weight:700;color:var(--brown);">⑤</span> &nbsp;Application des contrôles AML CHC</div>
+        <div class="step-line"><span class="step-num">1.</span> Client saisit la référence dans l'app wallet</div>
+        <div class="step-line"><span class="step-num">2.</span> Wallet envoie la requête à l'API CHC</div>
+        <div class="step-line"><span class="step-num">3.</span> CHC interroge l'API RIA Money Transfer</div>
+        <div class="step-line"><span class="step-num">4.</span> Vérification statut : Payable / Ready for payout ?</div>
+        <div class="step-line"><span class="step-num">5.</span> Application des contrôles AML CHC</div>
       </div>
     </div>
-    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:14px 16px;">
-      <div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.07em;">Étapes 6 – 10</div>
+    <div class="step-card">
+      <div class="step-card-title">Étapes 6 – 10</div>
       <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
-        <div><span style="font-family:var(--mono);font-weight:700;color:#d97706;">⑥</span> &nbsp;Si nécessaire → mise en attente pour validation</div>
-        <div><span style="font-family:var(--mono);font-weight:700;color:#d97706;">⑦</span> &nbsp;Validation manuelle (superviseur CHC)</div>
-        <div><span style="font-family:var(--mono);font-weight:700;color:var(--slate);">⑧</span> &nbsp;Paiement effectué uniquement après validation</div>
-        <div><span style="font-family:var(--mono);font-weight:700;color:var(--slate);">⑨</span> &nbsp;Le wallet crédite le compte du client</div>
-        <div><span style="font-family:var(--mono);font-weight:700;color:var(--green);">⑩</span> &nbsp;Mise à jour du statut de la transaction</div>
+        <div class="step-line"><span class="step-num">6.</span> Si nécessaire → mise en attente pour validation</div>
+        <div class="step-line"><span class="step-num">7.</span> Validation manuelle (superviseur CHC)</div>
+        <div class="step-line"><span class="step-num">8.</span> Paiement effectué uniquement après validation</div>
+        <div class="step-line"><span class="step-num">9.</span> Le wallet crédite le compte du client</div>
+        <div class="step-line"><span class="step-num">10.</span> Mise à jour du statut de la transaction</div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══ STATUSES ══ -->
+<!--  STATUSES  -->
 <div class="section" id="statuses">
   <div class="section-head"><div class="section-bar"></div><div class="section-title">Statuts des transactions</div></div>
   <p class="section-sub">Cycle de vie d'une transaction wallet. Les transitions sont strictement contrôlées par le moteur d'état CHC — aucune transition non autorisée n'est possible.</p>
@@ -669,7 +759,7 @@ main { margin-left: var(--nav-w); flex: 1; }
   </div>
 </div>
 
-<!-- ══════════════════ ENDPOINTS ══════════════════ -->
+<!--  ENDPOINTS  -->
 
 <!-- ① POST /wallet/request -->
 <div class="section" id="ep-request">
@@ -695,9 +785,9 @@ main { margin-left: var(--nav-w); flex: 1; }
       <table class="ptable">
         <thead><tr><th>Header</th><th>Type</th><th>Requis</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td class="pname">X-Partner-Key</td><td class="ptype">string</td><td class="preq">● Requis</td><td class="pdesc">Clé API unique attribuée à Wallet Partenaire par CHC</td></tr>
+          <tr><td class="pname">X-Partner-Key</td><td class="ptype">string</td><td class="preq"> Requis</td><td class="pdesc">Clé API unique attribuée à Wallet Partenaire par CHC</td></tr>
           <tr><td class="pname">X-Partner-ID: WP-IDENTIFIER</code></td></tr>
-          <tr><td class="pname">X-Idempotency-Key</td><td class="ptype">string (UUID v4)</td><td class="preq">● Requis</td><td class="pdesc">Clé d'idempotence — même clé = même résultat, pas de doublon</td></tr>
+          <tr><td class="pname">X-Idempotency-Key</td><td class="ptype">string (UUID v4)</td><td class="preq"> Requis</td><td class="pdesc">Clé d'idempotence — même clé = même résultat, pas de doublon</td></tr>
         </tbody>
       </table>
 
@@ -720,7 +810,7 @@ main { margin-left: var(--nav-w); flex: 1; }
       <span class="p">"expiry_date"</span>: <span class="s">"2030-01-14"</span>,
       <span class="p">"issuing_country"</span>: <span class="s">"MR"</span>,
       <span class="p">"photo_doc_url"</span>: <span class="s">"https://wallet-partenaire.mr/kyc/docs/abc123.jpg"</span>,
-      <span class="p">"photo_selfie_url"</span>: <span class="s">"https://wallet-partenaire.mr/kyc/selfies/abc123.jpg"</span>
+      <!-- <span class="p">"photo_selfie_url"</span>: <span class="s">"https://wallet-partenaire.mr/kyc/selfies/abc123.jpg"</span> -->
     <span class="k">}</span>
   <span class="k">}</span>,
   <span class="p">"callback_url"</span>: <span class="s">"https://api.wallet-partenaire.mr/webhooks/chc"</span>
@@ -731,11 +821,11 @@ main { margin-left: var(--nav-w); flex: 1; }
       <table class="ptable">
         <thead><tr><th>Champ</th><th>Type</th><th>Requis</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td class="pname">ria_reference</td><td class="ptype">string</td><td class="preq">● Requis</td><td class="pdesc">Référence unique de la transaction RIA fournie par le client</td></tr>
-          <tr><td class="pname">wallet_account_id</td><td class="ptype">string</td><td class="preq">● Requis</td><td class="pdesc">Identifiant du compte Wallet Partenaire du bénéficiaire</td></tr>
-          <tr><td class="pname">beneficiary_kyc</td><td class="ptype">object</td><td class="preq">● Requis</td><td class="pdesc">Données KYC complètes du bénéficiaire (voir détail)</td></tr>
-          <tr><td class="pname">beneficiary_kyc.document</td><td class="ptype">object</td><td class="preq">● Requis</td><td class="pdesc">Document d'identité avec photos du document et selfie</td></tr>
-          <tr><td class="pname">callback_url</td><td class="ptype">string (URL)</td><td class="preq">● Requis</td><td class="pdesc">URL Wallet Partenaire pour recevoir les webhooks CHC (HTTPS requis)</td></tr>
+          <tr><td class="pname">ria_reference</td><td class="ptype">string</td><td class="preq"> Requis</td><td class="pdesc">Référence unique de la transaction RIA fournie par le client</td></tr>
+          <tr><td class="pname">wallet_account_id</td><td class="ptype">string</td><td class="preq"> Requis</td><td class="pdesc">Identifiant du compte Wallet Partenaire du bénéficiaire</td></tr>
+          <tr><td class="pname">beneficiary_kyc</td><td class="ptype">object</td><td class="preq"> Requis</td><td class="pdesc">Données KYC complètes du bénéficiaire (voir détail)</td></tr>
+          <tr><td class="pname">beneficiary_kyc.document</td><td class="ptype">object</td><td class="preq"> Requis</td><td class="pdesc">Document d'identité avec photos du document et selfie</td></tr>
+          <tr><td class="pname">callback_url</td><td class="ptype">string (URL)</td><td class="preq"> Requis</td><td class="pdesc">URL Wallet Partenaire pour recevoir les webhooks CHC (HTTPS requis)</td></tr>
         </tbody>
       </table>
 
@@ -918,7 +1008,7 @@ main { margin-left: var(--nav-w); flex: 1; }
       <table class="ptable">
         <thead><tr><th>Paramètre</th><th>Type</th><th>Requis</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td class="pname">transaction_id</td><td class="ptype">string</td><td class="preq">● Requis</td><td class="pdesc">Identifiant CHC retourné par <code style="font-family:var(--mono);font-size:11px;">POST /wallet/request</code></td></tr>
+          <tr><td class="pname">transaction_id</td><td class="ptype">string</td><td class="preq"> Requis</td><td class="pdesc">Identifiant CHC retourné par <code style="font-family:var(--mono);font-size:11px;">POST /wallet/request</code></td></tr>
         </tbody>
       </table>
 
@@ -944,12 +1034,12 @@ main { margin-left: var(--nav-w); flex: 1; }
       </div>
 
       <div class="callout callout-info">
-        <span class="callout-icon">🔄</span>
+        
         <div class="callout-body"><strong>Polling recommandé :</strong> interroger cet endpoint toutes les <strong>5 secondes</strong> jusqu'à obtenir <code style="font-family:var(--mono);font-size:11px;">ready_for_credit: true</code> et le <code style="font-family:var(--mono);font-size:11px;">credit_token</code>. Alternativement, écouter le webhook <code style="font-family:var(--mono);font-size:11px;">transaction.ready_for_credit</code> pour éviter le polling.</div>
       </div>
 
       <div class="callout callout-warn">
-        <span class="callout-icon">⚠</span>
+        
         <div class="callout-body">Si <code style="font-family:var(--mono);font-size:11px;">aml_status</code> retourne <strong>PENDING_REVIEW</strong>, la transaction est en attente de validation superviseur CHC. Le <code style="font-family:var(--mono);font-size:11px;">credit_token</code> ne sera émis qu'après validation manuelle.</div>
       </div>
 
@@ -1097,7 +1187,7 @@ main { margin-left: var(--nav-w); flex: 1; }
     <div class="ep-body">
 
       <div class="callout callout-danger">
-        <span class="callout-icon">🔒</span>
+        
         <div class="callout-body">Le <strong>credit_token</strong> (obtenu via <code style="font-family:var(--mono);font-size:11px;">GET /wallet/status</code>) est <strong>obligatoire</strong> et à usage unique. Il expire <strong>15 minutes</strong> après émission. Le crédit du compte client ne doit être effectué par Wallet Partenaire qu'après réception du <code style="font-family:var(--mono);font-size:11px;">status: CRÉDITÉE_WALLET</code> en réponse. <strong>Toute tentative sans token valide sera rejetée (403) et journalisée.</strong></div>
       </div>
 
@@ -1117,11 +1207,11 @@ main { margin-left: var(--nav-w); flex: 1; }
       <table class="ptable">
         <thead><tr><th>Champ</th><th>Type</th><th>Requis</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td class="pname">transaction_id</td><td class="ptype">string</td><td class="preq">● Requis</td><td class="pdesc">Identifiant CHC de la transaction</td></tr>
-          <tr><td class="pname">credit_token</td><td class="ptype">string</td><td class="preq">● Requis</td><td class="pdesc">Token de crédit à usage unique, obtenu via GET /wallet/status</td></tr>
-          <tr><td class="pname">wallet_account_id</td><td class="ptype">string</td><td class="preq">● Requis</td><td class="pdesc">Doit correspondre au wallet_account_id de la demande initiale</td></tr>
-          <tr><td class="pname">amount_to_credit</td><td class="ptype">integer</td><td class="preq">● Requis</td><td class="pdesc">Montant en unités entières (MRU) — doit correspondre au montant validé</td></tr>
-          <tr><td class="pname">currency</td><td class="ptype">string (ISO 4217)</td><td class="preq">● Requis</td><td class="pdesc">Devise — toujours <code style="font-family:var(--mono);font-size:11px;">MRU</code> pour les paiements locaux</td></tr>
+          <tr><td class="pname">transaction_id</td><td class="ptype">string</td><td class="preq"> Requis</td><td class="pdesc">Identifiant CHC de la transaction</td></tr>
+          <tr><td class="pname">credit_token</td><td class="ptype">string</td><td class="preq"> Requis</td><td class="pdesc">Token de crédit à usage unique, obtenu via GET /wallet/status</td></tr>
+          <tr><td class="pname">wallet_account_id</td><td class="ptype">string</td><td class="preq"> Requis</td><td class="pdesc">Doit correspondre au wallet_account_id de la demande initiale</td></tr>
+          <tr><td class="pname">amount_to_credit</td><td class="ptype">integer</td><td class="preq"> Requis</td><td class="pdesc">Montant en unités entières (MRU) — doit correspondre au montant validé</td></tr>
+          <tr><td class="pname">currency</td><td class="ptype">string (ISO 4217)</td><td class="preq"> Requis</td><td class="pdesc">Devise — toujours <code style="font-family:var(--mono);font-size:11px;">MRU</code> pour les paiements locaux</td></tr>
         </tbody>
       </table>
 
@@ -1398,17 +1488,17 @@ main { margin-left: var(--nav-w); flex: 1; }
   </div>
 </div>
 
-<!-- ══ WEBHOOKS ══ -->
+<!--  WEBHOOKS  -->
 <div class="section" id="webhooks">
   <div class="section-head"><div class="section-bar"></div><div class="section-title">Webhooks</div></div>
   <p class="section-sub">CHC envoie des notifications en temps réel vers l'URL de callback Wallet Partenaire définie dans <code style="font-family:var(--mono);font-size:12px;">POST /wallet/request</code>. Chaque payload est signé HMAC-SHA256.</p>
 
   <div class="callout callout-info">
-    <span class="callout-icon">🔐</span>
+    
     <div class="callout-body">Chaque webhook inclut le header <code style="font-family:var(--mono);font-size:11px;">X-CHC-Signature: sha256=&lt;hmac&gt;</code>. Wallet Partenaire <strong>doit vérifier cette signature</strong> avant tout traitement. La clé secrète HMAC est fournie lors de l'onboarding partenaire.</div>
   </div>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;">
     <div class="webhook-card"><div class="wh-event">transaction.ready_for_credit</div><div class="wh-desc">RIA validé + AML OK — le credit_token est disponible pour confirmer le crédit</div></div>
     <div class="webhook-card"><div class="wh-event">transaction.credited</div><div class="wh-desc">Confirmation finale : wallet crédité et transaction clôturée côté CHC et RIA</div></div>
     <div class="webhook-card"><div class="wh-event">transaction.rejected</div><div class="wh-desc">Transaction rejetée par RIA ou bloquée définitivement par le moteur AML</div></div>
@@ -1444,14 +1534,14 @@ main { margin-left: var(--nav-w); flex: 1; }
   </div>
 </div>
 
-<!-- ══ AML / KYC ══ -->
+<!--  AML / KYC  -->
 <div class="section" id="aml">
   <div class="section-head"><div class="section-bar"></div><div class="section-title">AML / KYC</div></div>
   <p class="section-sub">Le double niveau de contrôle (Wallet Partenaire + CHC) garantit une conformité renforcée. Wallet Partenaire applique le KYC à l'entrée ; CHC applique les règles AML à chaque transaction.</p>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:18px 20px;">
-      <div style="font-weight:700;font-size:13px;color:var(--text);margin-bottom:12px;">🔍 Déclencheurs AML automatiques</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div class="aml-box">
+      <div class="aml-box-title">Déclencheurs AML automatiques</div>
       <table class="ptable" style="margin:0;">
         <tbody>
           <tr><td class="pname" style="width:160px;">Montant élevé</td><td class="pdesc">> 500 000 MRU → mise en attente superviseur</td></tr>
@@ -1462,28 +1552,28 @@ main { margin-left: var(--nav-w); flex: 1; }
         </tbody>
       </table>
     </div>
-    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:18px 20px;">
-      <div style="font-weight:700;font-size:13px;color:var(--text);margin-bottom:12px;">📋 Données KYC obligatoires (Wallet Partenaire → CHC)</div>
+    <div class="aml-box">
+      <div class="aml-box-title">Données KYC obligatoires (Wallet Partenaire → CHC)</div>
       <table class="ptable" style="margin:0;">
         <tbody>
-          <tr><td class="pname" style="width:160px;">Nom complet</td><td class="pdesc good">✔ Requis</td></tr>
-          <tr><td class="pname">Date de naissance</td><td class="pdesc good">✔ Requis</td></tr>
-          <tr><td class="pname">Nationalité</td><td class="pdesc good">✔ Requis</td></tr>
-          <tr><td class="pname">Numéro de téléphone</td><td class="pdesc good">✔ Requis</td></tr>
-          <tr><td class="pname">Document ID + photo</td><td class="pdesc good">✔ Requis</td></tr>
-          <tr><td class="pname">Selfie bénéficiaire</td><td class="pdesc good">✔ Requis</td></tr>
+          <tr><td class="pname" style="width:160px;">Nom complet</td><td class="pdesc" style="color:var(--green);font-weight:600;"> Requis</td></tr>
+          <tr><td class="pname">Date de naissance</td><td class="pdesc" style="color:var(--green);font-weight:600;"> Requis</td></tr>
+          <tr><td class="pname">Nationalité</td><td class="pdesc" style="color:var(--green);font-weight:600;"> Requis</td></tr>
+          <tr><td class="pname">Numéro de téléphone</td><td class="pdesc" style="color:var(--green);font-weight:600;"> Requis</td></tr>
+          <tr><td class="pname">Document ID + photo</td><td class="pdesc" style="color:var(--green);font-weight:600;"> Requis</td></tr>
+          <tr><td class="pname">Selfie bénéficiaire</td><td class="pdesc" style="color:var(--green);font-weight:600;"> Requis</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
   <div class="callout callout-success" style="margin-top:18px;">
-    <span class="callout-icon">🗄</span>
+    
     <div class="callout-body"><strong>Conservation des données :</strong> Toutes les données KYC, journaux d'audit et confirmations de transaction sont conservés <strong>10 ans minimum</strong>, conformément aux exigences de la Banque Centrale de Mauritanie (BCM).</div>
   </div>
 </div>
 
-<!-- ══ ERRORS ══ -->
+<!--  ERRORS  -->
 <div class="section" id="errors">
   <div class="section-head"><div class="section-bar"></div><div class="section-title">Codes d'erreur</div></div>
   <p class="section-sub">Toutes les erreurs suivent la même structure JSON. Le champ <code style="font-family:var(--mono);font-size:12px;">request_id</code> permet de tracer la requête dans les journaux CHC.</p>
