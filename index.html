@@ -705,7 +705,7 @@ main { margin-left: var(--nav-w); flex: 1; }
       <div class="code-wrap">
         <span class="code-lang">JSON</span>
         <pre><span class="k">{</span>
-  <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>,
+  <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"wallet_account_id"</span>: <span class="s">"WP-ACC-00934521"</span>,
   <span class="p">"beneficiary_kyc"</span>: <span class="k">{</span>
     <span class="p">"first_name"</span>: <span class="s">"Mohamed Ahmed"</span>,
@@ -745,7 +745,7 @@ main { margin-left: var(--nav-w); flex: 1; }
         <pre><span class="k">{</span>
   <span class="p">"transaction_id"</span>: <span class="s">"CHC-TXN-20240615-00456"</span>,
   <span class="p">"status"</span>: <span class="s">"INITIÉE"</span>,
-  <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>,
+  <span class="p">"ria_reference"</span>: <span class="s">"RIA-125xxxxxxxxx"</span>,
   <span class="p">"amount"</span>: <span class="k">{</span>
     <span class="p">"value"</span>: <span class="n">250000</span>,
     <span class="p">"currency"</span>: <span class="s">"MRU"</span>,
@@ -778,7 +778,7 @@ main { margin-left: var(--nav-w); flex: 1; }
           <div class="code-wrap"><pre><span class="k">{</span>
   <span class="p">"transaction_id"</span>: <span class="s">"CHC-TXN-20240615-00456"</span>,
   <span class="p">"status"</span>: <span class="s">"INITIÉE"</span>,
-  <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>,
+  <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"amount"</span>: <span class="k">{</span> <span class="p">"value"</span>: <span class="n">250000</span>, <span class="p">"currency"</span>: <span class="s">"MRU"</span>, <span class="p">"original_value"</span>: <span class="n">650</span>, <span class="p">"original_currency"</span>: <span class="s">"EUR"</span> <span class="k">}</span>,
   <span class="p">"estimated_processing_time"</span>: <span class="s">"PT2M"</span>,
   <span class="p">"poll_url"</span>: <span class="s">"/v1/wallet/status/CHC-TXN-20240615-00456"</span>
@@ -851,7 +851,7 @@ main { margin-left: var(--nav-w); flex: 1; }
     <span class="p">"code"</span>: <span class="s">"TRANSACTION_NOT_PAYABLE"</span>,
     <span class="p">"message"</span>: <span class="s">"La transaction n'est pas dans un état payable."</span>,
     <span class="p">"details"</span>: <span class="k">{</span>
-      <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>,
+      <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
       <span class="p">"ria_status"</span>: <span class="s">"ALREADY_PAID"</span>,  <span class="cm">// ALREADY_PAID | BLOCKED | EXPIRED | ON_HOLD</span>
       <span class="p">"reason"</span>: <span class="s">"Cette transaction a déjà été payée."</span>
     <span class="k">}</span>,
@@ -871,7 +871,7 @@ main { margin-left: var(--nav-w); flex: 1; }
     <span class="p">"code"</span>: <span class="s">"TRANSACTION_NOT_FOUND"</span>,  <span class="cm">// intentionnellement identique au cas "introuvable"</span>
     <span class="p">"message"</span>: <span class="s">"Transaction introuvable ou non accessible."</span>,
     <span class="p">"details"</span>: <span class="k">{</span>
-      <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>
+      <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>
       <span class="cm">// Aucune indication sur la raison réelle pour des raisons de sécurité</span>
     <span class="k">}</span>,
     <span class="p">"request_id"</span>: <span class="s">"req_5e6f7g8h..."</span>
@@ -888,7 +888,7 @@ main { margin-left: var(--nav-w); flex: 1; }
           <div class="code-wrap"><pre><span class="k">{</span>
   <span class="p">"transaction_id"</span>: <span class="s">"CHC-TXN-20240615-00456"</span>,  <span class="cm">// transaction originale</span>
   <span class="p">"status"</span>: <span class="s">"INITIÉE"</span>,
-  <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>,
+  <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"idempotency_key"</span>: <span class="s">"550e8400-e29b-41d4-a716-446655440000"</span>,
   <span class="p">"duplicate"</span>: <span class="bo">true</span>,
   <span class="p">"original_created_at"</span>: <span class="s">"2024-06-15T14:30:00Z"</span>
@@ -928,7 +928,7 @@ main { margin-left: var(--nav-w); flex: 1; }
         <pre><span class="k">{</span>
   <span class="p">"transaction_id"</span>: <span class="s">"CHC-TXN-20240615-00456"</span>,
   <span class="p">"status"</span>: <span class="s">"VALIDÉE_PAR_RIA"</span>,
-  <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>,
+  <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"aml_status"</span>: <span class="s">"CLEARED"</span>,         <span class="cm">// CLEARED | PENDING_REVIEW | BLOCKED</span>
   <span class="p">"amount"</span>: <span class="k">{</span>
     <span class="p">"value"</span>: <span class="n">250000</span>,
@@ -973,7 +973,7 @@ main { margin-left: var(--nav-w); flex: 1; }
           <div class="code-wrap"><pre><span class="k">{</span>
   <span class="p">"transaction_id"</span>: <span class="s">"CHC-TXN-20240615-00456"</span>,
   <span class="p">"status"</span>: <span class="s">"VALIDÉE_PAR_RIA"</span>,
-  <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>,
+  <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"aml_status"</span>: <span class="s">"CLEARED"</span>,
   <span class="p">"amount"</span>: <span class="k">{</span> <span class="p">"value"</span>: <span class="n">250000</span>, <span class="p">"currency"</span>: <span class="s">"MRU"</span> <span class="k">}</span>,
   <span class="p">"beneficiary_name"</span>: <span class="s">"Mohamed Ahmed Ould Salem"</span>,
@@ -994,7 +994,7 @@ main { margin-left: var(--nav-w); flex: 1; }
           <div class="code-wrap"><pre><span class="k">{</span>
   <span class="p">"transaction_id"</span>: <span class="s">"CHC-TXN-20240615-00456"</span>,
   <span class="p">"status"</span>: <span class="s">"EN_COURS_DE_VÉRIFICATION"</span>,
-  <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>,
+  <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"aml_status"</span>: <span class="s">"PENDING_REVIEW"</span>,
   <span class="p">"aml_alert_reason"</span>: <span class="s">"HIGH_AMOUNT"</span>,  <span class="cm">// HIGH_AMOUNT | HIGH_FREQUENCY | RISKY_COUNTRY</span>
   <span class="p">"amount"</span>: <span class="k">{</span> <span class="p">"value"</span>: <span class="n">750000</span>, <span class="p">"currency"</span>: <span class="s">"MRU"</span> <span class="k">}</span>,
@@ -1014,7 +1014,7 @@ main { margin-left: var(--nav-w); flex: 1; }
           <div class="code-wrap"><pre><span class="k">{</span>
   <span class="p">"transaction_id"</span>: <span class="s">"CHC-TXN-20240615-00456"</span>,
   <span class="p">"status"</span>: <span class="s">"BLOQUÉE_AML"</span>,
-  <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>,
+  <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"aml_status"</span>: <span class="s">"BLOCKED"</span>,
   <span class="p">"aml_block_reason"</span>: <span class="s">"SANCTION_LIST_MATCH"</span>,
   <span class="p">"ready_for_credit"</span>: <span class="bo">false</span>,
@@ -1032,7 +1032,7 @@ main { margin-left: var(--nav-w); flex: 1; }
           <div class="code-wrap"><pre><span class="k">{</span>
   <span class="p">"transaction_id"</span>: <span class="s">"CHC-TXN-20240615-00456"</span>,
   <span class="p">"status"</span>: <span class="s">"REJETÉE_PAR_RIA"</span>,
-  <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>,
+  <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"aml_status"</span>: <span class="s">"CLEARED"</span>,
   <span class="p">"ria_rejection_reason"</span>: <span class="s">"COMPLIANCE_REVIEW_FAILED"</span>,
   <span class="p">"ready_for_credit"</span>: <span class="bo">false</span>,
@@ -1135,7 +1135,7 @@ main { margin-left: var(--nav-w); flex: 1; }
   <span class="p">"wallet_account_id"</span>: <span class="s">"WP-ACC-00934521"</span>,
   <span class="p">"amount_credited"</span>: <span class="n">250000</span>,
   <span class="p">"currency"</span>: <span class="s">"MRU"</span>,
-  <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>,
+  <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"ria_confirmation_code"</span>: <span class="s">"RIA-CONF-9876543"</span>,
   <span class="p">"chc_receipt_id"</span>: <span class="s">"RCP-W-20240615-00456"</span>
 <span class="k">}</span></pre>
@@ -1165,7 +1165,7 @@ main { margin-left: var(--nav-w); flex: 1; }
   <span class="p">"wallet_account_id"</span>: <span class="s">"WP-ACC-00934521"</span>,
   <span class="p">"amount_credited"</span>: <span class="n">250000</span>,
   <span class="p">"currency"</span>: <span class="s">"MRU"</span>,
-  <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>,
+  <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"ria_confirmation_code"</span>: <span class="s">"RIA-CONF-9876543"</span>,
   <span class="p">"chc_receipt_id"</span>: <span class="s">"RCP-W-20240615-00456"</span>
 <span class="k">}</span></pre></div>
@@ -1433,7 +1433,7 @@ main { margin-left: var(--nav-w); flex: 1; }
     <span class="p">"credit_token"</span>: <span class="s">"ctk_9f2a1b3c4d5e..."</span>,
     <span class="p">"credit_token_expires_at"</span>: <span class="s">"2024-06-15T14:49:10Z"</span>,
     <span class="p">"amount"</span>: <span class="k">{</span> <span class="p">"value"</span>: <span class="n">250000</span>, <span class="p">"currency"</span>: <span class="s">"MRU"</span> <span class="k">}</span>,
-    <span class="p">"ria_reference"</span>: <span class="s">"RIA-2024-78432156"</span>
+    <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>
   <span class="k">}</span>
 <span class="k">}</span></pre>
   </div>
