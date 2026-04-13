@@ -451,7 +451,7 @@ main { margin-left: 230px; flex: 1; }
   <div class="hero-meta">
     <div class="meta-item">
       <span class="meta-label">Base URL</span>
-      <span class="meta-val">https://api.chc-platform.com/v1</span>
+      <span class="meta-val">https://chc-platform.com/v1</span>
     </div>
     <div class="meta-item">
       <span class="meta-label">Partenaire</span>
@@ -471,17 +471,14 @@ main { margin-left: 230px; flex: 1; }
 <!--  OVERVIEW  -->
 <div class="section" id="overview">
   <div class="section-head"><div class="section-bar"></div><div class="section-title">Vue d'ensemble</div></div>
-  <p class="section-sub">La plateforme CHC expose une API REST sécurisée permettant au wallet partenaire Wallet Partenaire de recevoir des paiements de transferts internationaux RIA Money Transfer. Chaque crédit wallet est conditionné à une double validation : RIA (payabilité) puis CHC (contrôle AML).</p>
+  <p class="section-sub">La plateforme CHC expose une API REST sécurisée permettant au  Wallet Partenaire de recevoir des paiements de transferts internationaux RIA Money Transfer. Chaque crédit wallet est conditionné à une double validation : RIA (payabilité) puis CHC (contrôle AML).</p>
 
   <div class="base-url">
     <span class="base-url-label">BASE URL</span>
-    <span class="base-url-val">https://api.chc-platform.com/v1/wallet</span>
+    <span class="base-url-val">https://chc-platform.com/v1/wallet</span>
   </div>
 
-  <div class="callout callout-danger">
-    
-    <div class="callout-body"><strong>Règle absolue :</strong> Aucun crédit sur le wallet client ne peut être effectué sans validation préalable et confirmée de RIA Money Transfer. Toute tentative de crédit sans <code style="font-family:var(--mono);font-size:11px;">credit_token</code> valide sera rejetée et journalisée.</div>
-  </div>
+  
 
   <!-- Architecture diagram -->
   <div class="flow-box">
@@ -508,7 +505,7 @@ main { margin-left: 230px; flex: 1; }
       <rect x="198" y="30" width="160" height="80" rx="9" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
       <text x="278" y="62" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="13" fill="#0284c7">CHC Platform</text>
       <text x="278" y="79" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#475569">AML · Validation · Audit</text>
-      <text x="278" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#94a3b8">api.chc-platform.com/v1</text>
+      <text x="278" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#94a3b8">chc-platform.com/v1</text>
       <!-- CHC ↔ Wallet Partenaire -->
       <line x1="358" y1="70" x2="428" y2="70" stroke="#16a34a" stroke-width="1.5" marker-start="url(#arr-s-g)" marker-end="url(#arr-e-g)"/>
       <text x="393" y="63" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#16a34a">API Wallet</text>
@@ -837,7 +834,7 @@ main { margin-left: 230px; flex: 1; }
   <span class="p">"status"</span>: <span class="s">"INITIÉE"</span>,
   <span class="p">"ria_reference"</span>: <span class="s">"RIA-125xxxxxxxxx"</span>,
   <span class="p">"amount"</span>: <span class="k">{</span>
-    <span class="p">"value"</span>: <span class="n">250000</span>,
+    <span class="p">"value"</span>: <span class="n">25000</span>,
     <span class="p">"currency"</span>: <span class="s">"MRU"</span>,
     <span class="p">"original_value"</span>: <span class="n">650</span>,
     <span class="p">"original_currency"</span>: <span class="s">"EUR"</span>
@@ -869,7 +866,7 @@ main { margin-left: 230px; flex: 1; }
   <span class="p">"transaction_id"</span>: <span class="s">"CHC-TXN-20240615-00456"</span>,
   <span class="p">"status"</span>: <span class="s">"INITIÉE"</span>,
   <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
-  <span class="p">"amount"</span>: <span class="k">{</span> <span class="p">"value"</span>: <span class="n">250000</span>, <span class="p">"currency"</span>: <span class="s">"MRU"</span>, <span class="p">"original_value"</span>: <span class="n">650</span>, <span class="p">"original_currency"</span>: <span class="s">"EUR"</span> <span class="k">}</span>,
+  <span class="p">"amount"</span>: <span class="k">{</span> <span class="p">"value"</span>: <span class="n">25000</span>, <span class="p">"currency"</span>: <span class="s">"MRU"</span>, <span class="p">"original_value"</span>: <span class="n">650</span>, <span class="p">"original_currency"</span>: <span class="s">"EUR"</span> <span class="k">}</span>,
   <span class="p">"estimated_processing_time"</span>: <span class="s">"PT2M"</span>,
   <span class="p">"poll_url"</span>: <span class="s">"/v1/wallet/status/CHC-TXN-20240615-00456"</span>
 <span class="k">}</span></pre></div>
@@ -1021,7 +1018,7 @@ main { margin-left: 230px; flex: 1; }
   <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"aml_status"</span>: <span class="s">"CLEARED"</span>,         <span class="cm">// CLEARED | PENDING_REVIEW | BLOCKED</span>
   <span class="p">"amount"</span>: <span class="k">{</span>
-    <span class="p">"value"</span>: <span class="n">250000</span>,
+    <span class="p">"value"</span>: <span class="n">25000</span>,
     <span class="p">"currency"</span>: <span class="s">"MRU"</span>
   <span class="k">}</span>,
   <span class="p">"beneficiary_name"</span>: <span class="s">"Mohamed Ahmed Ould Salem"</span>,
@@ -1065,7 +1062,7 @@ main { margin-left: 230px; flex: 1; }
   <span class="p">"status"</span>: <span class="s">"VALIDÉE_PAR_RIA"</span>,
   <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"aml_status"</span>: <span class="s">"CLEARED"</span>,
-  <span class="p">"amount"</span>: <span class="k">{</span> <span class="p">"value"</span>: <span class="n">250000</span>, <span class="p">"currency"</span>: <span class="s">"MRU"</span> <span class="k">}</span>,
+  <span class="p">"amount"</span>: <span class="k">{</span> <span class="p">"value"</span>: <span class="n">25000</span>, <span class="p">"currency"</span>: <span class="s">"MRU"</span> <span class="k">}</span>,
   <span class="p">"beneficiary_name"</span>: <span class="s">"Mohamed Ahmed Ould Salem"</span>,
   <span class="p">"wallet_account_id"</span>: <span class="s">"WP-ACC-00934521"</span>,
   <span class="p">"ready_for_credit"</span>: <span class="bo">true</span>,
@@ -1087,7 +1084,7 @@ main { margin-left: 230px; flex: 1; }
   <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"aml_status"</span>: <span class="s">"PENDING_REVIEW"</span>,
   <span class="p">"aml_alert_reason"</span>: <span class="s">"HIGH_AMOUNT"</span>,  <span class="cm">// HIGH_AMOUNT | HIGH_FREQUENCY | RISKY_COUNTRY</span>
-  <span class="p">"amount"</span>: <span class="k">{</span> <span class="p">"value"</span>: <span class="n">750000</span>, <span class="p">"currency"</span>: <span class="s">"MRU"</span> <span class="k">}</span>,
+  <span class="p">"amount"</span>: <span class="k">{</span> <span class="p">"value"</span>: <span class="n">50000</span>, <span class="p">"currency"</span>: <span class="s">"MRU"</span> <span class="k">}</span>,
   <span class="p">"ready_for_credit"</span>: <span class="bo">false</span>,
   <span class="p">"credit_token"</span>: <span class="bo">null</span>,  <span class="cm">// absent tant que non validée</span>
   <span class="p">"estimated_review_time"</span>: <span class="s">"PT30M"</span>,
@@ -1198,7 +1195,7 @@ main { margin-left: 230px; flex: 1; }
   <span class="p">"transaction_id"</span>: <span class="s">"CHC-TXN-20240615-00456"</span>,
   <span class="p">"credit_token"</span>: <span class="s">"ctk_9f2a1b3c4d5e..."</span>,
   <span class="p">"wallet_account_id"</span>: <span class="s">"WP-ACC-00934521"</span>,
-  <span class="p">"amount_to_credit"</span>: <span class="n">250000</span>,
+  <span class="p">"amount_to_credit"</span>: <span class="n">25000</span>,
   <span class="p">"currency"</span>: <span class="s">"MRU"</span>
 <span class="k">}</span></pre>
       </div>
@@ -1223,7 +1220,7 @@ main { margin-left: 230px; flex: 1; }
   <span class="p">"payment_status"</span>: <span class="s">"CRÉDITÉE_WALLET"</span>,
   <span class="p">"credited_at"</span>: <span class="s">"2024-06-15T14:36:45Z"</span>,
   <span class="p">"wallet_account_id"</span>: <span class="s">"WP-ACC-00934521"</span>,
-  <span class="p">"amount_credited"</span>: <span class="n">250000</span>,
+  <span class="p">"amount_credited"</span>: <span class="n">25000</span>,
   <span class="p">"currency"</span>: <span class="s">"MRU"</span>,
   <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"ria_confirmation_code"</span>: <span class="s">"RIA-CONF-9876543"</span>,
@@ -1253,7 +1250,7 @@ main { margin-left: 230px; flex: 1; }
   <span class="p">"payment_status"</span>: <span class="s">"CRÉDITÉE_WALLET"</span>,
   <span class="p">"credited_at"</span>: <span class="s">"2024-06-15T14:36:45Z"</span>,
   <span class="p">"wallet_account_id"</span>: <span class="s">"WP-ACC-00934521"</span>,
-  <span class="p">"amount_credited"</span>: <span class="n">250000</span>,
+  <span class="p">"amount_credited"</span>: <span class="n">25000</span>,
   <span class="p">"currency"</span>: <span class="s">"MRU"</span>,
   <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>,
   <span class="p">"ria_confirmation_code"</span>: <span class="s">"RIA-CONF-9876543"</span>,
@@ -1336,7 +1333,7 @@ main { margin-left: 230px; flex: 1; }
     <span class="p">"details"</span>: <span class="k">{</span>
       <span class="p">"transaction_id"</span>: <span class="s">"CHC-TXN-20240615-00456"</span>,
       <span class="p">"amount_submitted"</span>: <span class="n">200000</span>,
-      <span class="p">"amount_expected"</span>: <span class="n">250000</span>,
+      <span class="p">"amount_expected"</span>: <span class="n">25000</span>,
       <span class="p">"currency"</span>: <span class="s">"MRU"</span>
     <span class="k">}</span>,
     <span class="p">"request_id"</span>: <span class="s">"req_1k2l3m4n..."</span>
@@ -1522,7 +1519,7 @@ main { margin-left: 230px; flex: 1; }
     <span class="p">"status"</span>: <span class="s">"VALIDÉE_PAR_RIA"</span>,
     <span class="p">"credit_token"</span>: <span class="s">"ctk_9f2a1b3c4d5e..."</span>,
     <span class="p">"credit_token_expires_at"</span>: <span class="s">"2024-06-15T14:49:10Z"</span>,
-    <span class="p">"amount"</span>: <span class="k">{</span> <span class="p">"value"</span>: <span class="n">250000</span>, <span class="p">"currency"</span>: <span class="s">"MRU"</span> <span class="k">}</span>,
+    <span class="p">"amount"</span>: <span class="k">{</span> <span class="p">"value"</span>: <span class="n">25000</span>, <span class="p">"currency"</span>: <span class="s">"MRU"</span> <span class="k">}</span>,
     <span class="p">"ria_reference"</span>: <span class="s">"RIA-124xxxxxxxxx"</span>
   <span class="k">}</span>
 <span class="k">}</span></pre>
@@ -1544,7 +1541,7 @@ main { margin-left: 230px; flex: 1; }
       <div class="aml-box-title">Déclencheurs AML automatiques</div>
       <table class="ptable" style="margin:0;">
         <tbody>
-          <tr><td class="pname" style="width:160px;">Montant élevé</td><td class="pdesc">> 500 000 MRU → mise en attente superviseur</td></tr>
+          <tr><td class="pname" style="width:160px;">Montant élevé</td><td class="pdesc">> 50 000 MRU → mise en attente superviseur</td></tr>
           <tr><td class="pname">Fréquence</td><td class="pdesc">> 3 transactions / 24h / bénéficiaire</td></tr>
           <tr><td class="pname">Pays à risque</td><td class="pdesc">Origine sur liste FATF → vérification renforcée</td></tr>
           <tr><td class="pname">Document expiré</td><td class="pdesc">Blocage automatique immédiat</td></tr>
